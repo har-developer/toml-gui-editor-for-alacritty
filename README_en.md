@@ -2,9 +2,7 @@ English | [日本語](./README.md)
 
 # toml GUI editor for alacritty
 
-A lightweight, minimalist GUI configurator for editing `alacritty.toml` (colors, window, font, cursor, keybindings, and more).
-
-Pre-built Linux (x86_64) binaries are available in **Releases**. (For Windows or other platforms, you can build from source.)
+A lightweight, minimalist GUI configurator for editing `alacritty.toml` (colors, window, font, cursor, keybindings, and more) on Linux.
 
 ## Features
 
@@ -23,8 +21,6 @@ Pre-built Linux (x86_64) binaries are available in **Releases**. (For Windows or
 
 ## How to Launch
 
-### Linux
-
 1. Open a terminal and move to the extracted `alacritty-configurator` folder.
 (If you don't know how to navigate to the folder, check **Help** below.)
 
@@ -35,20 +31,18 @@ chmod +x alacritty-configurator
 ./alacritty-configurator
 ```
 
-### Build from Source (Linux / Windows)
-
-If you want to build from source, run the following in the project folder:
+### Build from Source
 
 ```bash
 npm install
 npm run tauri build -- --no-bundle
 ```
 
-The built binary will be placed in `src-tauri/target/release/` (on Windows, double-click `alacritty-configurator.exe`).
+The built binary will be generated at `src-tauri/target/release/alacritty-configurator`.
 
 ## Help
 
-**How to navigate to the folder on Linux**
+**How to navigate to the folder**
 
 1. Move the extracted `alacritty-configurator` folder into your `home` directory.
 2. Enter the following command in your terminal:
@@ -57,7 +51,7 @@ The built binary will be placed in `src-tauri/target/release/` (on Windows, doub
 cd ~/alacritty-configurator
 ```
 
-**If the app does not start or renders blank on Linux**
+**If the app does not start or renders blank**
 
 1. `webkit2gtk-4.1` is required at runtime (on Arch Linux, install it with):
 
@@ -70,11 +64,6 @@ sudo pacman -S --needed webkit2gtk-4.1
 ```bash
 WEBKIT_DISABLE_DMABUF_RENDERER=1 ./alacritty-configurator
 ```
-
-**If Windows SmartScreen protection appears (when running a self-built .exe)**
-
-1. Click "More info".
-2. Click "Run anyway".
 
 **If live reload does not apply changes**
 

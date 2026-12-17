@@ -2,9 +2,7 @@
 
 # toml GUI editor for alacritty
 
-`alacritty.toml` の設定（色・ウィンドウ・フォント・カーソル・キー設定など）をGUIで細かく編集できるツールです。
-
-現在、**Releases** にて Linux（x86_64）用の実行バイナリを配布しています。（Windows 等で使いたい場合はソースからビルドが可能です）
+`alacritty.toml` の設定（色・ウィンドウ・フォント・カーソル・キー設定など）をGUIで細かく編集できる、Linux向けのツールです。
 
 ## 主な機能
 
@@ -23,8 +21,6 @@
 
 ## 起動方法
 
-### Linuxの場合
-
 1. ターミナルを起動し、解凍した `alacritty-configurator` フォルダに移動します。
 （フォルダへの移動方法がわからない場合は **ヘルプ** をご確認ください）
 
@@ -35,20 +31,18 @@ chmod +x alacritty-configurator
 ./alacritty-configurator
 ```
 
-### ソースコードからビルドする場合（Linux / Windows）
-
-ソースから自分でビルドしたい場合は、プロジェクトフォルダで以下を実行してください。
+### ソースコードからビルドする場合
 
 ```bash
 npm install
 npm run tauri build -- --no-bundle
 ```
 
-ビルドされたバイナリは `src-tauri/target/release/` に出力されます（Windowsの場合は `alacritty-configurator.exe` をダブルクリックして起動できます）。
+ビルドされたバイナリは `src-tauri/target/release/alacritty-configurator` に出力されます。
 
 ## ヘルプ
 
-**Linuxでのフォルダへの移動方法がわからない場合**
+**フォルダへの移動方法がわからない場合**
 
 1. 解凍した `alacritty-configurator` フォルダを `home`（ホームディレクトリ）へ移動させてください。
 2. ターミナルに以下のコマンドを入力すると、フォルダへ移動することができます。
@@ -57,7 +51,7 @@ npm run tauri build -- --no-bundle
 cd ~/alacritty-configurator
 ```
 
-**Linuxで起動時にライブラリ不足や画面が真っ白になる場合**
+**起動時にライブラリ不足や画面が真っ白になる場合**
 
 1. 動作には `webkit2gtk-4.1` が必要です（Arch Linux の場合は以下で導入できます）。
 
@@ -70,11 +64,6 @@ sudo pacman -S --needed webkit2gtk-4.1
 ```bash
 WEBKIT_DISABLE_DMABUF_RENDERER=1 ./alacritty-configurator
 ```
-
-**Windowsの保護機能が起動する場合（ソースからビルドした .exe 起動時）**
-
-1. 「詳細情報」をクリックします。
-2. 「実行」をクリックしてください。
 
 **自動反映が動かない場合**
 
