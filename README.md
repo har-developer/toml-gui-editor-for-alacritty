@@ -4,7 +4,7 @@
 
 `alacritty.toml` の設定（色・ウィンドウ・フォント・カーソル・キー設定など）をGUIで細かく編集できるツールです。
 
-Linux（Arch Linux 等）および Windows でのビルド・動作に対応しています。
+現在、**Releases** にて Linux（x86_64）用の実行バイナリを配布しています。（Windows 等で使いたい場合はソースからビルドが可能です）
 
 ## 主な機能
 
@@ -18,34 +18,14 @@ Linux（Arch Linux 等）および Windows でのビルド・動作に対応し�
 
 ## インストール方法
 
-### Releases から導入する場合
-
 1. このページの右側にある **Releases** を開きます。
-2. お使いのOSに合ったzipファイル（またはパッケージ）をダウンロードして、解凍（展開）してください。
-
-### ソースコードからビルドする場合（Arch Linux 等）
-
-1. 必要なパッケージを導入します。
-
-```bash
-sudo pacman -Syu --needed base-devel curl wget file openssl appmenu-gtk-module libappindicator-gtk3 librsvg webkit2gtk-4.1 fontconfig nodejs npm rustup
-rustup default stable
-```
-
-2. 依存関係をインストールしてビルドします。
-
-```bash
-npm install
-npm run tauri build
-```
-
-ビルドが完了すると `src-tauri/target/release/alacritty-configurator` が生成されます。
+2. 最新バージョンの `alacritty-configurator-linux-x86_64.zip` をダウンロードして、解凍（展開）してください。
 
 ## 起動方法
 
 ### Linuxの場合
 
-1. ターミナルを起動し、解凍したフォルダ（または `src-tauri/target/release`）に移動します。
+1. ターミナルを起動し、解凍した `alacritty-configurator` フォルダに移動します。
 （フォルダへの移動方法がわからない場合は **ヘルプ** をご確認ください）
 
 2. 以下のコマンドを順に実行して、アプリを起動してください。
@@ -55,17 +35,16 @@ chmod +x alacritty-configurator
 ./alacritty-configurator
 ```
 
-開発モードで起動する場合はプロジェクトフォルダで以下を実行します：
+### ソースコードからビルドする場合（Linux / Windows）
+
+ソースから自分でビルドしたい場合は、プロジェクトフォルダで以下を実行してください。
 
 ```bash
-npm run tauri dev
+npm install
+npm run tauri build -- --no-bundle
 ```
 
-### Windowsの場合
-
-1. 解凍したフォルダを開きます。
-2. `alacritty-configurator.exe` ファイルをダブルクリックしてアプリを起動してください。
-（Windowsの保護機能が起動する可能性がございます。その場合の起動方法につきましては **ヘルプ** をご確認ください）
+ビルドされたバイナリは `src-tauri/target/release/` に出力されます（Windowsの場合は `alacritty-configurator.exe` をダブルクリックして起動できます）。
 
 ## ヘルプ
 
@@ -78,21 +57,27 @@ npm run tauri dev
 cd ~/alacritty-configurator
 ```
 
-**Windowsの保護機能が起動する場合**
+**Linuxで起動時にライブラリ不足や画面が真っ白になる場合**
 
-1. 「詳細情報」をクリックします。
-2. 「実行」をクリックしてください。
+1. 動作には `webkit2gtk-4.1` が必要です（Arch Linux の場合は以下で導入できます）。
 
-**Linux（Wayland環境等）で画面が真っ白になる場合**
+```bash
+sudo pacman -S --needed webkit2gtk-4.1
+```
 
-環境変数を付けて起動してみてください。
+2. Wayland環境等で画面が真っ白になる場合は、以下を付けて起動してください。
 
 ```bash
 WEBKIT_DISABLE_DMABUF_RENDERER=1 ./alacritty-configurator
 ```
 
+**Windowsの保護機能が起動する場合（ソースからビルドした .exe 起動時）**
+
+1. 「詳細情報」をクリックします。
+2. 「実行」をクリックしてください。
+
 **自動反映が動かない場合**
 
-`alacritty.toml` 内の `live_config_reload` が `false` になっているとAlacritty本体が変更を監視しません。アプリ内の `General` → `Alacritty Watch`（`general.live_config_reload`）をオンにして、Alacrittyを一度開き直してください。
+`alacritty.toml` 内の `live_config_reload` が `false` になっているとAlacritty本体が変更を監視しません。アプリ内の `General` → `Alacritty Watch` をオンにして、Alacrittyを一度開き直してください。
 
-##### 最新バージョンの確認やアップデートにつきましては、このGitHubリポジトリをご確認ください。
+##### 最新バージョンの確認やダウンロードにつきましては、このページの Releases から行うことができます。
