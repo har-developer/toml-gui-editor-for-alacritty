@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-family: "Noto Sans CJK JP", "Noto Sans JP", "BIZ UDPGothic", "Noto Sans", "Liberation Sans", sans-serif;
+  font-weight: 300;
+  font-feature-settings: "zero" 0;
+}
+
+html.dark,
+html.dark body,
+html.dark #root {
+  background-color: #09090b;
+  color: #e4e4e7;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  font-weight: 300;
+  font-feature-settings: "zero" 0;
+  border-radius: 0;
+}
+
+html.dark select,
+html.dark select option {
+  background-color: #18181b;
+  color: #e4e4e7;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: #e2e8f0;
+  outline: none;
+}
+
+html.dark input[type="range"] {
+  background: #27272a;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  background: #38bdf8;
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  background: #38bdf8;
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
